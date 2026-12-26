@@ -18,20 +18,6 @@ Wir sind eine freikirchliche Gemeinde, seit dem Jahr 2004 in Sinsheim und Mitgli
 
 [Mehr erfahren](../Wer-wir-sind/Wer-wir-sind.md)
 
-## Das war das Adonia-Musical in Sinsheim
-
-![Adonia-Musical in Sinsheim](Adonia-Musical.jpg)
-
-Die „Frau am Brunnen“ aus der Bibel: Ungeliebt, gescheitert, ausgegrenzt. Aber die Begegnung mit Jesus verändert alles!
-
-Diese Story präsentierte der Adonia-Teens-Chor mit Band und Schauspielern am 28.10., kombiniert mit einer modernen Schulhof-Geschichte.
-
-Während sich zuerst alle Figuren wundern, wie ungewöhnlich Jesus handelt, klingt am Ende des Stückes die Begeisterung durch, dass man sich auf ihn verlassen kann: Es geht nicht darum, Jesus vollständig zu verstehen, sondern ihm zu vertrauen.
-
-„Ja, ich will dir glauben – trotz aller Fragen.“
-
-Die Calvary Chapel war Gastgeber. Hier findest du einen ausführlichen [Artikel der RNZ](Adonia-Zeitungsartikel.jpg).
-
 ## Unsere Gruppen
 
 ### Für Frauen
@@ -58,7 +44,7 @@ Jungschar Solid Donnerstag 17:00-18:30 für 6-12 J. Jungs + Mädchen
 
 ![Jugendkreis](Jugendliche.jpg)
 
-Ein Teeniekreis findet freitags 18:15-20:15 Uhr gemeinsam mit der [CV Eschelbach](http://cv-eschelbach.de/) statt.
+Ein Bibelkreis findet jeden Freitag um 17:00 Uhr in der Gemeinde statt.
 
 Jugendkreis freitags 18:00 Uhr in der Gemeinde.
 
