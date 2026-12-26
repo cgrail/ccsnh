@@ -1,0 +1,67 @@
+.predigt {
+  --leise: #5a6472;
+  --linkfarbe: var(--blau-dunkel);
+  --rand: #d5deea;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--rand);
+}
+.predigt:last-child { border-bottom: 0; }
+.predigt p { margin-bottom: 0.75rem; }
+.predigt a { color: var(--linkfarbe); }
+
+/* The newest sermon stands out on a dark blue card. */
+.predigt:first-child {
+  --leise: #c9d6e8;
+  --linkfarbe: #fff;
+  --rand: rgb(255 255 255 / 35%);
+  margin: 2rem 0 1rem;
+  padding: 2.5rem;
+  background: linear-gradient(135deg, var(--blau-dunkel), #3d5478);
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 16px 32px rgb(34 54 80 / 25%);
+}
+
+.predigt-knopf {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  background: var(--gold);
+  color: var(--blau-dunkel);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+  cursor: pointer;
+}
+.predigt-knopf:hover { background: #e0b44d; }
+.predigt-knopf:focus-visible { outline: 3px solid var(--linkfarbe); outline-offset: 3px; }
+.predigt-knopf svg { width: 1.75rem; fill: currentcolor; }
+
+.predigt .predigt-daten { margin-bottom: 0.25rem; color: var(--leise); font-size: 0.9rem; }
+.predigt-daten strong { display: block; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; }
+/* Bible references are easier to read in the text font than in the handwriting font. */
+.predigten .predigt h2 { margin-bottom: 0.75rem; font: 700 1.5rem / 1.25 var(--ifm-font-family-base); }
+.predigten .predigt:first-child h2 { font-size: 2rem; }
+.predigt audio:not([hidden]) { display: block; width: 100%; margin-bottom: 1rem; }
+
+.predigt summary { margin-bottom: 0.75rem; color: var(--leise); cursor: pointer; }
+.predigt summary:hover { color: var(--linkfarbe); }
+
+.predigt .predigt-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0 0; font-size: 0.875rem; }
+.predigt-stichwort { padding: 0.1rem 0.7rem; border: 1px solid var(--rand); border-radius: 1rem; }
+.predigt-mehr { margin-left: auto; font-size: 1rem; font-weight: 700; }
+
+/* The button below the list leads to all sermons. */
+div:has(> .predigten) + .knopf { margin: 2rem 0; text-align: center; }
+
+@media (max-width: 800px) {
+  .predigt { gap: 1rem; }
+  .predigt:first-child { padding: 1.5rem 1.25rem; }
+  .predigt-knopf { width: 2.75rem; height: 2.75rem; }
+}

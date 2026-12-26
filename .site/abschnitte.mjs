@@ -1,6 +1,6 @@
 import { adresse } from './inhalt.mjs';
 
-const BLOECKE = ['kalender', 'karte'];
+const BLOECKE = ['kalender', 'karte', 'predigten'];
 const element = (tagName, className, children) => ({ type: 'element', tagName, properties: { className: [className] }, children });
 const sichtbar = (knoten) => knoten.children.filter((k) => k.type !== 'text' || k.value.trim());
 

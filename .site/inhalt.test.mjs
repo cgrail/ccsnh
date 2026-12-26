@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { adresse, menue, termine } from './inhalt.mjs';
+import { adresse, menue, predigten, termine } from './inhalt.mjs';
 import { termineAm, wochen } from './src/termine.mjs';
 
 test('the file name becomes the address', () => {
@@ -56,4 +56,47 @@ test('a month starts on Monday and contains all its days', () => {
 
 test('the real Termine.yml is valid', () => {
   assert.ok(termine(readFileSync(new URL('../Seiten/Termine.yml', import.meta.url), 'utf8')).length);
+});
+
+const eintrag = ({ titel = 'Psalm 1', datum = 'Sun, 29 Nov 2026 12:00:00 +0000', text = '', stichwoerter = '', audio = 'https://example.org/archiv/a%20b.mp3' } = {}) => `
+  <item>
+    <title>${titel} - Anna</title>
+    <description>Thema: ${titel}\nSprecher: Anna\nDatum: 29.11.2026\n${text}</description>
+    <pubDate>${datum}</pubDate>
+    <enclosure url="${audio}" length="1" type="audio/mpeg"/>
+    <itunes:author>Anna</itunes:author>
+    <itunes:subtitle>${titel}</itunes:subtitle>
+    ${stichwoerter && `<itunes:keywords>${stichwoerter}</itunes:keywords>`}
+  </item>`;
+
+test('a feed entry becomes a sermon with its summary, keywords and detail page', () => {
+  const text = '\n• Gott &amp; Mensch: &quot;Ja&quot;\n\n• Zweiter Absatz\n\nStichwörter: #Gnade, #Liebe';
+  assert.deepEqual(predigten(eintrag({ text, stichwoerter: 'Gnade, Neues Leben' })), [{
+    titel: 'Psalm 1',
+    prediger: 'Anna',
+    datum: '29. November 2026',
+    audio: 'https://example.org/archiv/a%20b.mp3',
+    seite: 'https://example.org/?predigt=a%20b.mp3',
+    stichwoerter: ['Gnade', 'Neues Leben'],
+    text: ['Gott & Mensch: "Ja"', 'Zweiter Absatz'],
+  }]);
+});
+
+test('a sermon can have no summary and no keywords', () => {
+  assert.deepEqual(predigten(eintrag())[0].stichwoerter, []);
+  assert.deepEqual(predigten(eintrag())[0].text, []);
+  assert.deepEqual(predigten(eintrag({ text: '\n\nStichwörter: #Gnade' }))[0].text, []);
+});
+
+test('only the newest sermons appear, the newest first', () => {
+  const feed = eintrag({ titel: 'Alt', datum: 'Sun, 06 Sep 2026 12:00:00 +0000' })
+    + eintrag({ titel: 'Neu', datum: 'Sun, 04 Oct 2026 12:00:00 +0000' })
+    + eintrag({ titel: 'Uralt', datum: 'Wed, 01 Jan 2020 12:00:00 +0000' });
+  assert.deepEqual(predigten(feed, 2).map((p) => p.titel), ['Neu', 'Alt']);
+});
+
+test('a broken or empty feed stops the build', () => {
+  assert.throws(() => predigten('<html>Fehler</html>'), /keine Predigten/);
+  assert.throws(() => predigten(eintrag({ audio: '' })), /Psalm 1.*unvollständig/);
+  assert.throws(() => predigten(eintrag({ datum: 'gestern' })), /unvollständig/);
 });

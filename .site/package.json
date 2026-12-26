@@ -5,6 +5,7 @@
     "start": "docusaurus start",
     "test": "node --test",
     "build": "docusaurus build",
+    "links": "node links-pruefen.mjs",
     "serve": "docusaurus serve"
   },
   "dependencies": {

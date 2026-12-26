@@ -28,7 +28,9 @@ Du brauchst ein GitHub-Konto und eine Einladung zu diesem Projekt.
 7. Warte etwa 2 Minuten. Dann erscheint ein Kommentar mit dem Link zur **Vorschau**. Dort siehst du die ganze Website mit deiner Änderung.
 8. Wenn alles stimmt, klicke auf **Merge pull request**. Kurz danach ist die Änderung auf der Website.
 
-Wenn statt der Vorschau ein rotes ✗ erscheint, stimmt meist ein Link, ein Bildname oder ein Termin nicht. Die echte Website bleibt dabei unverändert.
+Wenn statt der Vorschau ein rotes ✗ erscheint, stimmt meist ein Link, ein Bildname oder ein Termin nicht. Selten ist das Predigten-Archiv nicht erreichbar. Die echte Website bleibt dabei unverändert.
+
+Wenn die Vorschau erscheint und trotzdem ein rotes ✗ da ist, führt ein Link zu einer anderen Website ins Leere. Klicke auf das ✗: Dort stehen der Link und die Seite. Korrigiere oder entferne den Link.
 
 ## Ein Bild einfügen
 
@@ -52,6 +54,7 @@ Der Bildname darf keine Leerzeichen haben. Groß- und Kleinschreibung müssen ge
 | `[Kontakt](../Impressum/Impressum.md)` | Link zu einer anderen Seite |
 | `<kalender></kalender>` | Kalender mit den Terminen |
 | `<karte></karte>` | Karte |
+| `<predigten></predigten>` | Die zehn neuesten Predigten |
 
 Die Position bestimmt, wie ein Bild aussieht:
 
@@ -110,7 +113,10 @@ npm install    # installiert die Pakete
 npm start      # startet die Website lokal, mit automatischer Aktualisierung
 npm test       # führt die Tests aus
 npm run build  # baut die Website nach .site/build
+npm run links  # prüft danach alle Links zu anderen Websites
 ```
+
+Die Predigten kommen beim Bauen aus dem [Podcast-Feed](https://predigten.ccsnh.de/podcast_feed.php) des Archivs. Darum brauchen `npm start` und `npm run build` eine Internetverbindung. GitHub baut die Website jeden Abend neu. Für eine sofortige Aktualisierung: **Actions → Website → Run workflow**.
 
 Jeder Push auf `main` veröffentlicht die Website im Branch `gh-pages`. Pull Requests erscheinen unter `/ccsnh/pr-preview/pr-<Nummer>/`. Pull Requests aus Forks bekommen nur die Prüfung, keine Vorschau.
 

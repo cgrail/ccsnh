@@ -3,6 +3,7 @@
 @import '@fontsource/chivo/latin-700.css';
 @import './startseite.css';
 @import './bloecke.css';
+@import './predigten.css';
 
 :root {
   --blau: #566c96;
