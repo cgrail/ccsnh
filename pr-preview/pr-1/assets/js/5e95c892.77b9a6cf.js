@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkccsnh)?self.webpackChunkccsnh:self.webpackChunkccsnh=[]).push([[647],{7121(e,s,c){c.r(s),c.d(s,{default:()=>t});c(6540);var r=c(4164),a=c(7559),n=c(5500),u=c(2831),h=c(1656),l=c(4848);function t(e){return(0,l.jsx)(n.e3,{className:r.A(a.G.wrapper.docsPages),children:(0,l.jsx)(h.A,{children:u.v(e.route.routes)})})}}}]);
