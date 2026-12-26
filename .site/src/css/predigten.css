@@ -46,7 +46,7 @@
 .predigt .predigt-daten { margin-bottom: 0.25rem; color: var(--leise); font-size: 0.9rem; }
 .predigt-daten strong { display: block; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; }
 /* Bible references are easier to read in the text font than in the handwriting font. */
-.predigten .predigt h2 { margin-bottom: 0.75rem; font: 700 1.5rem / 1.25 var(--ifm-font-family-base); }
+.predigten .predigt h2 { margin-bottom: 0.75rem; hyphens: auto; font: 700 1.5rem / 1.25 var(--ifm-font-family-base); }
 .predigten .predigt:first-child h2 { font-size: 2rem; }
 .predigt audio:not([hidden]) { display: block; width: 100%; margin-bottom: 1rem; }
 
@@ -61,7 +61,13 @@
 div:has(> .predigten) + .knopf { margin: 2rem 0; text-align: center; }
 
 @media (max-width: 800px) {
-  .predigt { gap: 1rem; }
+  .predigt { gap: 0 1rem; }
   .predigt:first-child { padding: 1.5rem 1.25rem; }
+  .predigten .predigt:first-child h2 { font-size: 1.5rem; }
+  /* Only the date and the title stand beside the button, the text below has the full width. */
+  .predigt > div { display: contents; }
+  .predigt > div > * { grid-column: 1 / -1; }
+  .predigt > div > :is(.predigt-daten, h2) { grid-column: 2; }
+  .predigt-knopf { grid-row: 1 / span 2; }
   .predigt-knopf { width: 2.75rem; height: 2.75rem; }
 }
