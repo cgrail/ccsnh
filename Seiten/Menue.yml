@@ -1,0 +1,8 @@
+# Das Menü oben auf der Website. Eine Zeile pro Eintrag:
+# - Name im Menü: Adresse
+
+- Startseite: /
+- Über uns: /wer-wir-sind/
+- Predigten: /predigten/
+- Kontakt: /impressum/
+- Mitglieder (passwortgeschützt): https://ccsnh.de/mitglieder/

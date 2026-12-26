@@ -155,3 +155,11 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Website build
+.site/build/
+.DS_Store
+
+# Offline editor: share only the image settings
+Seiten/.obsidian/*
+!Seiten/.obsidian/app.json

@@ -1,0 +1,53 @@
+:root {
+  --ifm-color-primary: #3f6390;
+  --ifm-color-primary-dark: #395982;
+  --ifm-color-primary-darker: #35547a;
+  --ifm-color-primary-darkest: #2c4565;
+  --ifm-color-primary-light: #456d9e;
+  --ifm-color-primary-lighter: #4972a6;
+  --ifm-color-primary-lightest: #5a83b7;
+  --ifm-footer-background-color: #f4f7f9;
+  --ifm-navbar-height: 4.5rem;
+}
+
+main .container { max-width: 960px; }
+
+/* An image directly below the page title is the banner. */
+.markdown > header + p > img:only-child {
+  width: 100%;
+  height: clamp(200px, 40vw, 420px);
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* An image directly below a "###" heading stands beside its text. */
+.markdown > :is(h2, h3) { clear: both; }
+.markdown > h3 + p > img:only-child {
+  float: left;
+  width: min(200px, 40%);
+  margin: 0 1.5rem 1.5rem 0;
+  border-radius: 8px;
+}
+.markdown::after { content: ''; display: block; clear: both; }
+
+/* Several images in consecutive lines form a gallery. */
+.markdown > p:has(> img + img) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.markdown > p:has(> img + img) > img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+
+.einbettung {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 220px;
+  margin-bottom: 1.5rem;
+  background: #f4f7f9;
+  border-radius: 8px;
+}
+iframe.einbettung { height: 600px; border: 0; }
