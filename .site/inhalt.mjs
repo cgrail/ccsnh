@@ -49,3 +49,37 @@ export function termine(text) {
   if (unbekannt) throw new Error(`Termine.yml: „${unbekannt.name}“ entfällt, steht aber nicht im Kalender.`);
   return liste;
 }
+
+const ZEICHEN = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#039;': "'" };
+const klartext = (xml) => xml.replace(/&(?:amp|lt|gt|quot|#039);/g, (c) => ZEICHEN[c]).trim();
+
+/** The newest sermons of the podcast feed. A feed without usable entries stops the build, so the old website stays. */
+export function predigten(feed, anzahl = 10) {
+  // shortcut: reads only the format of podcast_feed.php, use an XML parser for any other feed.
+  const liste = [...feed.matchAll(/<item>(.*?)<\/item>/gs)].map(([, eintrag]) => {
+    const feld = (name) => klartext(new RegExp(`<${name}>(.*?)</${name}>`, 's').exec(eintrag)?.[1] ?? '');
+    const audio = klartext(/<enclosure url="([^"]*)"/.exec(eintrag)?.[1] ?? '');
+    const datum = new Date(feld('pubDate'));
+    const titel = feld('itunes:subtitle') || feld('title');
+    if (!audio.startsWith('https://') || !titel || Number.isNaN(datum.getTime())) {
+      throw new Error(`Predigten: Der Eintrag „${titel}“ im Podcast-Feed ist unvollständig.`);
+    }
+    // The description is: details, empty line, summary, empty line, keywords.
+    const [, ...absaetze] = feld('description').replace(/\n\s*Stichwörter: [^\n]*$/, '').split(/\n\s*\n/);
+    return {
+      titel,
+      prediger: feld('itunes:author'),
+      datum,
+      audio,
+      // The archive opens a sermon by its file name.
+      seite: audio.replace('/archiv/', '/?predigt='),
+      stichwoerter: feld('itunes:keywords').split(',').map((wort) => wort.trim()).filter(Boolean),
+      text: absaetze.join('\n').split('\n').map((zeile) => zeile.replace(/^\s*[•*-]\s+/, '').trim()).filter(Boolean),
+    };
+  });
+  if (!liste.length) throw new Error('Predigten: Der Podcast-Feed enthält keine Predigten.');
+  return liste.sort((a, b) => b.datum - a.datum).slice(0, anzahl).map((p) => ({
+    ...p,
+    datum: p.datum.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
+  }));
+}

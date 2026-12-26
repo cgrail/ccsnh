@@ -127,4 +127,8 @@ Die bewegliche Karte wird erst geladen, wenn Sie auf die Schaltfläche klicken. 
 
 Die Karte stammt von uMap, einem Dienst von OpenStreetMap France. Weitere Informationen finden Sie auf [umap.openstreetmap.fr](https://umap.openstreetmap.fr/de/).
 
+### Predigten
+
+Die Aufnahmen der Predigten liegen auf unserer Website [predigten.ccsnh.de](https://predigten.ccsnh.de/). Erst wenn Sie eine Predigt abspielen, wird sie von dort geladen. Dabei werden technische Daten wie Ihre IP-Adresse an diesen Server übertragen.
+
 Quelle: [e-recht24.de](https://www.e-recht24.de/), angepasst an diese Website.

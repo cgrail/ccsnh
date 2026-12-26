@@ -1,5 +1,7 @@
 # Predigten
 
-Die Predigten der Calvary Chapel Sinsheim findet ihr auf der folgenden Seite:
+Hier könnt ihr unsere neuesten Predigten anhören. Im [Predigten-Archiv](https://predigten.ccsnh.de/) könnt ihr nach Thema, Prediger und Stichwort suchen.
 
-[Predigten Archiv: predigten.ccsnh.de](https://predigten.ccsnh.de/)
+<predigten></predigten>
+
+[Alle Predigten ansehen](https://predigten.ccsnh.de/)
