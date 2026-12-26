@@ -44,7 +44,7 @@ function Predigt({ titel, prediger, datum, audio, seite, stichwoerter, text: [an
         />
         {anfang && <p>{anfang}</p>}
         {rest.length > 0 && (
-          <details open={neueste}>
+          <details>
             <summary>Ganze Zusammenfassung</summary>
             {rest.map((absatz) => <p key={absatz}>{absatz}</p>)}
           </details>
