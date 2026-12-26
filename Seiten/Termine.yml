@@ -1,0 +1,21 @@
+# Die Termine im Kalender der Website. Eine Zeile pro Termin:
+# - Name: Tag und Uhrzeit
+#
+# Jede Woche:       - Gottesdienst: jeden Sonntag 10:30-12:00
+# Jedes Jahr:       - Weihnachtsgottesdienst: 24.12. 16:00-17:30
+# Einmal:           - Sommerfest: 04.07.2027 14:00-18:00
+# Fällt einmal aus: - Gottesdienst: entfällt 04.07.2027
+#
+# Die Uhrzeit darf fehlen. Steht im Namen ein Doppelpunkt, setze den Namen in "Anführungszeichen".
+
+- Gottesdienst: jeden Sonntag 10:30-12:00
+- Jugendkreis: jeden Freitag 18:00-21:00
+- Weihnachtsgottesdienst: 24.12. 16:00-17:30
+- Allianz-Gebetsabend: 15.01.2027 19:30-20:30
+- Männervesper: 23.01.2027 19:00-22:00
+- Männervesper: 27.03.2027 19:00-22:00
+- Männervesper: 22.05.2027 19:00-22:00
+- Männervesper: 24.07.2027 19:00-22:00
+- Männervesper: 25.09.2027 19:00-22:00
+- Männervesper: 27.11.2027 19:00-22:00
+- Stadtgebet: 10.10.2027 19:00-20:00

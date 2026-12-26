@@ -13,6 +13,7 @@ Alle Texte und Bilder liegen im Ordner **[Seiten](Seiten)**. Jede Seite hat eine
 | [Impressum](Seiten/Impressum) | Kontakt und Impressum |
 | [Datenschutz](Seiten/Datenschutz) | Datenschutz |
 | [Menue.yml](Seiten/Menue.yml) | Das Menü oben auf der Website |
+| [Termine.yml](Seiten/Termine.yml) | Die Termine im Kalender |
 
 ## Einen Text ändern
 
@@ -27,7 +28,7 @@ Du brauchst ein GitHub-Konto und eine Einladung zu diesem Projekt.
 7. Warte etwa 2 Minuten. Dann erscheint ein Kommentar mit dem Link zur **Vorschau**. Dort siehst du die ganze Website mit deiner Änderung.
 8. Wenn alles stimmt, klicke auf **Merge pull request**. Kurz danach ist die Änderung auf der Website.
 
-Wenn statt der Vorschau ein rotes ✗ erscheint, stimmt meist ein Link oder ein Bildname nicht. Die echte Website bleibt dabei unverändert.
+Wenn statt der Vorschau ein rotes ✗ erscheint, stimmt meist ein Link, ein Bildname oder ein Termin nicht. Die echte Website bleibt dabei unverändert.
 
 ## Ein Bild einfügen
 
@@ -49,7 +50,7 @@ Der Bildname darf keine Leerzeichen haben. Groß- und Kleinschreibung müssen ge
 | `- Punkt` | Aufzählung |
 | `[Text](https://example.org)` | Link |
 | `[Kontakt](../Impressum/Impressum.md)` | Link zu einer anderen Seite |
-| `<kalender></kalender>` | Gottesdienst-Kalender |
+| `<kalender></kalender>` | Kalender mit den Terminen |
 | `<karte></karte>` | Karte |
 
 Die Position bestimmt, wie ein Bild aussieht:
@@ -57,6 +58,28 @@ Die Position bestimmt, wie ein Bild aussieht:
 - Direkt unter dem Seitentitel (`#`) ist es ein breites Titelbild.
 - Direkt unter einer kleinen Überschrift (`###`) steht es neben dem Text.
 - Mehrere Bilder in Zeilen direkt untereinander werden zur Galerie.
+
+Ein Link, der allein in einem Absatz steht, wird ein Knopf.
+
+Die Startseite hat zusätzliche Regeln:
+
+- Der Text vor der ersten Überschrift (`##`) steht auf dem Titelbild.
+- Die ersten zwei Abschnitte (`##`) stehen nebeneinander.
+- Kleine Überschriften (`###`) mit einem Bild werden Bildkarten.
+- Ein fetter Satz direkt unter einer Überschrift (`##`) erscheint groß.
+
+## Einen Termin ändern
+
+Öffne [Termine.yml](Seiten/Termine.yml) und klicke auf den Stift. Jede Zeile ist ein Termin:
+
+| Du schreibst | Ergebnis |
+| --- | --- |
+| `- Gottesdienst: jeden Sonntag 10:30-12:00` | jede Woche |
+| `- Weihnachtsgottesdienst: 24.12. 16:00-17:30` | jedes Jahr |
+| `- Sommerfest: 04.07.2027 14:00-18:00` | einmal |
+| `- Gottesdienst: entfällt 04.07.2027` | fällt an diesem Tag aus |
+
+Der Name bei `entfällt` muss genau so geschrieben sein wie beim Termin selbst.
 
 ## Eine neue Seite anlegen
 

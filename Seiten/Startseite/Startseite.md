@@ -4,7 +4,7 @@
 
 **Gottesdienst Sonntag 10:30 Uhr | Am Leitzelbach 20 | 74889 Sinsheim**
 
-Herzlich willkommen!
+[Herzlich willkommen!](#gottesdienst)
 
 ## Gottesdienst
 

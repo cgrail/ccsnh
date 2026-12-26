@@ -1,9 +1,11 @@
 import { readFileSync } from 'node:fs';
-import { adresse, menue } from './inhalt.mjs';
+import abschnitte from './abschnitte.mjs';
+import { adresse, menue, termine } from './inhalt.mjs';
 
 // The pull request preview sets both; see .github/workflows/website.yml.
 const { VORSCHAU_PFAD, VORSCHAU_BRANCH = 'main' } = process.env;
 const baseUrl = VORSCHAU_PFAD ?? '/ccsnh/';
+const seite = (datei) => readFileSync(new URL(`../Seiten/${datei}`, import.meta.url), 'utf8');
 
 /** @type {import('@docusaurus/types').Config} */
 export default {
@@ -18,6 +20,7 @@ export default {
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
   onDuplicateRoutes: 'throw',
+  customFields: { termine: termine(seite('Termine.yml')) },
   markdown: {
     // Plain Markdown instead of MDX: a "<" or "{" in a text must not break the build.
     format: 'md',
@@ -37,6 +40,7 @@ export default {
         routeBasePath: '/',
         sidebarPath: false,
         breadcrumbs: false,
+        rehypePlugins: [abschnitte],
         editUrl: ({ docPath }) => encodeURI(`https://github.com/cgrail/ccsnh/edit/${VORSCHAU_BRANCH}/Seiten/${docPath}`),
       },
       theme: { customCss: './src/css/custom.css' },
@@ -46,9 +50,10 @@ export default {
     colorMode: { disableSwitch: true },
     navbar: {
       logo: { alt: 'Vaterhaus Calvary Chapel Sinsheim', src: 'logo.png' },
-      items: menue(readFileSync(new URL('../Seiten/Menue.yml', import.meta.url), 'utf8')),
+      items: menue(seite('Menue.yml')),
     },
     footer: {
+      style: 'dark',
       links: [
         { label: 'Datenschutz', to: '/datenschutz/' },
         { label: 'Impressum', to: '/impressum/' },

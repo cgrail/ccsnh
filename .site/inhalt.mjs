@@ -18,3 +18,34 @@ export function menue(text) {
     return { label, to, position: 'right', ...(to === '/' && { activeBaseRegex: '^/$' }) };
   });
 }
+
+const WOCHENTAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+const UHR = '(?:[01]?\\d|2[0-3]):[0-5]\\d';
+const TERMIN = new RegExp(`^(entfällt )?(?:jeden (${WOCHENTAGE.join('|')})|(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})?)(?: (${UHR})(?:-(${UHR}))?)?$`);
+
+/** Turns the lines "- Name: Tag Uhrzeit" of Termine.yml into calendar entries. A wrong line stops the build. */
+export function termine(text) {
+  const liste = (yaml.load(text) ?? []).map((eintrag) => {
+    const [name, wann] = Object.entries(eintrag)[0];
+    const treffer = TERMIN.exec(String(wann).normalize('NFC').trim());
+    const fehler = new Error(`Termine.yml: „${name}: ${wann}“ ist kein gültiger Termin.`);
+    if (!treffer) throw fehler;
+    const [, entfaellt, wochentag, tag, monat, jahr, von, bis] = treffer;
+    // 2028 is a leap year, so 29.02. is valid without a year.
+    if (tag && new Date(Number(jahr ?? 2028), monat - 1, tag).getDate() !== Number(tag)) throw fehler;
+    if (monat > 12 || monat < 1) throw fehler;
+    return {
+      name,
+      entfaellt: Boolean(entfaellt),
+      wochentag: wochentag ? WOCHENTAGE.indexOf(wochentag) : null,
+      tag: Number(tag ?? 0),
+      monat: Number(monat ?? 0),
+      jahr: Number(jahr ?? 0),
+      von: von?.padStart(5, '0') ?? '',
+      bis: bis?.padStart(5, '0') ?? '',
+    };
+  });
+  const unbekannt = liste.find((t) => t.entfaellt && !liste.some((u) => !u.entfaellt && u.name === t.name));
+  if (unbekannt) throw new Error(`Termine.yml: „${unbekannt.name}“ entfällt, steht aber nicht im Kalender.`);
+  return liste;
+}

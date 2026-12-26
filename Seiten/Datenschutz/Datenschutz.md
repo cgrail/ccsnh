@@ -121,11 +121,7 @@ Die von Ihnen an uns per Kontaktanfragen übersandten Daten verbleiben bei uns, 
 
 ## Eingebettete Inhalte
 
-Kalender und Karte werden erst geladen, wenn Sie auf die jeweilige Schaltfläche klicken. Erst dann werden Daten wie Ihre IP-Adresse an den Anbieter übertragen, und der Anbieter kann Cookies setzen. Die Verarbeitung erfolgt auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TTDSG).
-
-### Google Kalender
-
-Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Weitere Informationen finden Sie in der [Datenschutzerklärung von Google](https://policies.google.com/privacy?hl=de).
+Die bewegliche Karte wird erst geladen, wenn Sie auf die Schaltfläche klicken. Erst dann werden Daten wie Ihre IP-Adresse an den Anbieter übertragen, und der Anbieter kann Cookies setzen. Die Verarbeitung erfolgt auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TTDSG).
 
 ### Karte (uMap)
 

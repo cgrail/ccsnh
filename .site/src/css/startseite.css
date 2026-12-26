@@ -1,0 +1,126 @@
+/* abschnitte.mjs builds .titel, .abschnitt and .gruppe from the headings of the start page. */
+main:has(.titel) { overflow-x: clip; }
+main .container:has(.titel) { max-width: 1120px; padding-top: 0 !important; }
+
+.markdown:has(> .titel) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 800px) {
+  .markdown:has(> .titel) { grid-template-columns: minmax(0, 1fr); }
+}
+.markdown:has(> .titel)::after { content: none; }
+
+/* The colors reach the edges of the window, the text stays in the column. */
+.titel, .abschnitt {
+  grid-column: 1 / -1;
+  margin-inline: calc(50% - 50vw);
+  padding: 4rem calc(50vw - 50%);
+  text-align: center;
+}
+
+.titel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: min(80vh, 760px);
+  padding-block: 8rem 5rem;
+  background: var(--blau-dunkel);
+  color: #fff;
+}
+.markdown .titel h1 {
+  font-size: clamp(3rem, 9vw, 6rem);
+  text-shadow: 0.06em 0.06em 0 rgb(0 0 0 / 55%);
+}
+.titel strong { font-weight: 400; text-shadow: 0 1px 4px #000; }
+.titel img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.titel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(0 0 0 / 35%), rgb(86 108 150 / 85%));
+}
+.titel::after {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  height: clamp(40px, 7vw, 110px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none' fill='white'%3E%3Cpath opacity='.4' d='M0 45C300 25 400 95 620 98S880 55 1000 45V0H0Z'/%3E%3Cpath opacity='.5' d='M0 20C300 5 400 80 620 85S880 35 1000 20V0H0Z'/%3E%3Cpath d='M0 0C300 0 400 70 620 72S880 10 1000 0Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+}
+
+/* The first two sections stand side by side. */
+.abschnitt:nth-of-type(-n + 2) { grid-column: auto; margin: 4rem 0; padding: 3rem 2rem; }
+.abschnitt:nth-of-type(1) { background: #f6f4ef; }
+.abschnitt:nth-of-type(2) { background: var(--blau); color: #fff; }
+.abschnitt:nth-of-type(2) p:not(.knopf) a { color: #fff; text-decoration: underline; }
+
+/* The invisible link beside a heading must not push the heading off center. */
+.abschnitt .hash-link { position: absolute; }
+
+.abschnitt img { max-width: min(640px, 100%); border-radius: 8px; }
+
+/* A section with "###" headings shows them as photo cards. */
+.abschnitt:has(.gruppe) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 2rem;
+}
+.abschnitt:has(.gruppe) > :not(.gruppe) { grid-column: 1 / -1; }
+.abschnitt:has(.gruppe), .abschnitt:has(.gruppe) + .abschnitt { background: var(--hellblau); }
+.gruppe {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 460px;
+  padding: 12rem 1.25rem 0.5rem;
+  color: #fff;
+  box-shadow: 0 16px 32px rgb(0 0 0 / 30%);
+}
+.gruppe img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; border-radius: 0; }
+.gruppe::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(210 164 57 / 15%) 20%, rgb(96 68 8 / 92%) 60%);
+}
+.gruppe:nth-of-type(even)::before { background: linear-gradient(rgb(86 108 150 / 15%) 20%, rgb(34 54 80 / 92%) 60%); }
+.gruppe a { color: #fff; text-decoration: underline; }
+/* On a phone, each card has the full width and more room for the faces. */
+@media (max-width: 800px) {
+  .abschnitt:has(.gruppe) { grid-template-columns: minmax(0, 1fr); }
+  .gruppe { padding-top: 18rem; }
+}
+
+/* A bold sentence directly below the heading is the motto. */
+.abschnitt > h2 + p > strong:only-child {
+  font: 400 clamp(2rem, 5vw, 3rem) / 1.3 var(--ifm-heading-font-family);
+}
+
+.abschnitt:has(.kalender) {
+  padding-bottom: 8rem;
+  background: radial-gradient(circle at 85% 40%, var(--gold) 30%, #fff 110%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 5rem));
+  color: var(--blau-dunkel);
+}
+
+.abschnitt:has(.karte) {
+  padding-bottom: 0;
+  background: linear-gradient(#435a80, var(--blau));
+  color: #fff;
+}
+.abschnitt:has(.karte) > p a { color: #fff; text-decoration: underline; }
+.abschnitt .karte { margin: 3rem calc(50% - 50vw) 0; border-radius: 0; }
+.abschnitt .karte::before {
+  content: '';
+  display: block;
+  height: clamp(30px, 5vw, 80px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath fill='%23566c96' d='M0 0H1000V50C850 100 650 110 500 55S150 -10 0 50Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+}
+.abschnitt .karte img { max-width: none; border-radius: 0; }

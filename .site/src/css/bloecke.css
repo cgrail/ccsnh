@@ -1,0 +1,28 @@
+.karte { margin-bottom: 1.5rem; background: #fff; color: var(--ifm-font-color-base); text-align: center; }
+.karte img, .karte iframe { display: block; width: 100%; height: clamp(260px, 30vw, 480px); border: 0; object-fit: cover; }
+.karte-text { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1.5rem; padding: 1rem; }
+
+/* The minimum height prevents a jump when the browser fills in the month. */
+.kalender { min-height: 36rem; padding: 1rem; background: #f1f4f9; color: #222; text-align: left; border-radius: 8px; }
+.kalender-kopf { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; font-size: 1.25rem; }
+.kalender-kopf .button--link { padding: 0 0.75rem; font-size: 2rem; line-height: 1; }
+.kalender table { display: table; width: 100%; margin: 0; table-layout: fixed; background: #fff; }
+.kalender tr { background: none; }
+.kalender th { padding: 0.5rem; text-align: center; }
+.kalender abbr { text-decoration: none; cursor: inherit; border: 0; }
+.kalender td { height: 5.5rem; padding: 0.35rem; vertical-align: top; }
+.kalender-tag { display: block; width: fit-content; min-width: 1.9rem; margin: 0 auto 0.25rem; padding: 0.1rem 0.4rem; text-align: center; font-weight: 700; }
+.kalender-tag[aria-current] { background: var(--ifm-color-primary); color: #fff; border-radius: 1rem; }
+.kalender-wochentag { display: none; }
+.kalender-termin { display: block; margin-bottom: 0.25rem; padding: 0.2rem 0.4rem; background: var(--hellblau); border-left: 3px solid var(--blau); font-size: 0.85rem; line-height: 1.3; overflow-wrap: break-word; hyphens: auto; }
+.kalender-termin small { display: block; }
+
+/* On a phone, the month is a list of the days with entries. */
+@media (max-width: 800px) {
+  .kalender :is(table, tbody, tr) { display: block; border: 0; }
+  .kalender :is(thead, .kalender-leer) { display: none; }
+  .kalender td { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; height: auto; border-width: 0 0 1px; }
+  .kalender-tag { min-width: 4rem; margin: 0; }
+  .kalender-wochentag { display: inline; }
+  .kalender-termin { flex: 1 1 10rem; margin: 0; font-size: 1rem; }
+}
