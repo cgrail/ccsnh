@@ -14,6 +14,7 @@ permissions:
   contents: write
   pull-requests: write
   deployments: read
+  pages: read
 
 concurrency: website-${{ github.ref }}
 
@@ -51,6 +52,10 @@ jobs:
         env:
           VORSCHAU_PFAD: /ccsnh/pr-preview/pr-${{ github.event.number }}/
           VORSCHAU_BRANCH: ${{ github.head_ref }}
+      - name: Vorschau-Action anpassen
+        # This repository uses SHA-256, so its commit IDs have 64 characters. The action accepts only 40.
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: sed -i 's/-ne 40/-ne 64/' "$RUNNER_WORKSPACE"/../_actions/rossjrw/pr-preview-action/v1/lib/*.sh
       - name: Vorschau veröffentlichen
         # GitHub gives pull requests from forks no write access: they get the build check, but no preview.
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
